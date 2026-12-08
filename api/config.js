@@ -1,6 +1,8 @@
 import { send } from "../lib/firebase.js";
+import cheleHandler from "../lib/chele.js";
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
+  if (req.query?.chele === "1") return cheleHandler(req, res);
   if (req.method !== "GET") return send(res, 405, { error: "Método não permitido" });
   return send(res, 200, {
     firebase: {
