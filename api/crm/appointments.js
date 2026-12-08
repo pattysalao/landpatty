@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import cheleHandler from "../../lib/chele.js";
 import { db, firebaseAdmin, requireStaff, send } from "../../lib/firebase.js";
 
 const statuses = new Set(["agendado","confirmado","chegou","em_atendimento","finalizado","cancelado","faltou"]);
@@ -20,6 +21,7 @@ const sendError=(res,e)=>{
  return send(res,500,{error:"Não foi possível salvar ou consultar a agenda"});
 };
 export default async function handler(req,res){
+ if(req.query?.chele==="1")return cheleHandler(req,res);
  if(!["GET","POST","PATCH"].includes(req.method))return send(res,405,{error:"Método não permitido"});
  try{
   const staff=await requireStaff(req);
